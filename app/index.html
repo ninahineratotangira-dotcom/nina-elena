@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonstep</title>
+<meta name="claude:search" content="A cycle and symptom tracker with a garden that grows as you check in. Log flow, energy, mood, sleep, symptoms and movement, earn levels, and see your own patterns. A prototype of a gamified period tracker.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Moonstep</h1>
+    <p class="muted">Your cycle, your pace. No streaks to lose.</p>
+  </header>
+
+  <section class="card garden">
+    <div id="plant" aria-hidden="true"></div>
+    <h2 id="level"></h2>
+    <div class="bar"><span id="barFill"></span></div>
+    <p id="xpText" class="muted"></p>
+    <p id="weekText"></p>
+    <p id="unlockText" class="muted"></p>
+  </section>
+
+  <form id="form" class="card">
+    <h2>Check in</h2>
+    <label>Day <input type="date" id="date" required></label>
+    <fieldset id="flow"><legend>Bleeding</legend></fieldset>
+    <fieldset id="energy"><legend>Energy</legend></fieldset>
+    <fieldset id="mood"><legend>Mood</legend></fieldset>
+    <fieldset id="sleep"><legend>Sleep</legend></fieldset>
+    <fieldset id="symptoms"><legend>Symptoms (leave empty if none)</legend></fieldset>
+    <fieldset id="activity"><legend>Movement</legend></fieldset>
+    <button type="submit" class="primary">Save check-in</button>
+    <p id="saved" role="status"></p>
+  </form>
+
+  <section class="card">
+    <h2>Today's idea</h2>
+    <p id="idea"></p>
+  </section>
+
+  <section class="card">
+    <h2>Your patterns</h2>
+    <p id="period"></p>
+    <p id="symptomSummary"></p>
+    <p class="muted">An estimate from your own logs. Not medical advice and not contraception.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your data</h2>
+    <p class="muted">Saved in this browser only. This app sends it nowhere.</p>
+    <button type="button" id="copy">Copy my data</button>
+    <button type="button" id="wipe">Delete everything</button>
+    <p id="dataMsg" role="status"></p>
+    <textarea id="dump" rows="6" readonly hidden></textarea>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
